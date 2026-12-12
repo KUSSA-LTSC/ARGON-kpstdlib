@@ -8,5 +8,5 @@ Source‑available, no formal license.
 ## Build
 ```bash
 cmd
-chcp 65001 > nul
+chcp 65001
 kpic.bat
