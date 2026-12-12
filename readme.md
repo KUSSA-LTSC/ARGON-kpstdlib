@@ -9,4 +9,4 @@ Source‑available, no formal license.
 ```bat
 cmd
 chcp 65001 > nul
-kpic
+kpic.bat
