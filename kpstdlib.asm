@@ -1,6 +1,6 @@
 ; kpstdlib.asm
 
-; 版本：0.1.21.2612
+; 版本：0.1.22.2612
 ; 开发代号：TaxiRock
 
 ; 不是和 UCRT 水火不容，是我不满意的函数才会自己写
@@ -8,6 +8,9 @@
 ; 通常只能检查返回 0来判断失败，不过，特殊的例如 kp_memcmp除外
 
 section .data
+
+    VERSION     dw 0,1,22,2612
+    VER_STR db '0.1.22.2612（2026年12月12日）'
     build_date: db __DATE__, 0
     build_time: db __TIME__, 0
 
@@ -15,9 +18,9 @@ section .text
 
 first_comment:
 
-;KUSSA's standard library
-;源码可见，仅供免费教育研究和学习
-;Copyright (c) 2026-8086 KUSSA. All rights reserved.
+; KUSSA's standard library
+; 源码可见，仅供免费学习，不保证代码质量
+; Copyright (c) 2026-8086 KUSSA. All rights reserved.
 
     ; 这是什么：一个NASM项目（废话）
     ; 用来干嘛：为了用来写C代码
@@ -44,6 +47,11 @@ first_comment:
     ; gcc -o test.exe test.c kpstdlib.obj -nostdlib -lkernel32 -luser32 -mwindows -e main -ffreestanding -fno-stack-protector -fno-asynchronous-unwind-tables -O2
     ; 注意：这份GCC的命令只是参考，或者说是我之前测试用过的编译命令，我现在用的是CL而不是GCC，所以，你如果要自己写C程序的话，不用看这GCC的编译命令
 
+    ; cmd
+    ; chcp 65001
+    ; kpic.bat
+    ; 现行示例命令
+
     ; 注意事项：
 
         ; 1.如果禁用了CRT，你需要手动指定入口点，千万不能用return 0返回，必须显式用ExitProcess否则程序会跑飞
@@ -52,7 +60,7 @@ first_comment:
         ; 4.我强烈建议把文件名，编译命令和环境注释在代码开头，无论任何代码，这份代码通常是utf8保存的，对于cl需要加上/utf-8选项，而GCC就通常默认utf8
         ; 5.没有头文件的这个库，你需要自己准备，或者让AI写，或者直接写extern，本身不需要，但是和CRT以及系统API兼容，但是链接的时候必须要kernel32和user32
         ; 6.这份代码是免费观看的，但是不是开源，也没有许可证
-        ; 7.链接：https://github.com/KUSSA-LTSC/KUDOS-kpstdlib
+        ; 7.链接：https://github.com/KUSSA-LTSC/ARGON-kpstdlib
 
     ; 开发版本：
 
@@ -291,6 +299,7 @@ default rel
 
     ; 微软：永远不要高估程序员的水平，特别是你的同事。
     ; 微软这个公司感觉以前和现在的状态完全不一样，哪怕是它三十年前的软件我也能被它的程序员那天才般的代码折服，win32api的设计甚至可以说是天才，无与伦比的兼容性和可靠性，比较可惜的是 win64的 msabi就差一点就完美啦
+    ; 微软是个分裂的公司，聚集起来一群聪明人，结果却被各自的聪明方案搞得手忙脚乱，甚至狼狈不堪
 
 ; 见证历史：
 
@@ -867,6 +876,24 @@ update_log:
 ; 2026年12月5日
 
     ; 新增宽字符转 utf-8的函数，以及宽字符的 strlen
+
+; 2026年12月12日
+
+    ; 重大更新
+    ; 版本：0.1.22.2612
+    ; 开发代号：TaxiRock
+    ; kp_text.asm 新增 strend, streds 函数，简单实现了 snprintf 的核心功能
+    ; 历时两个星期，这周我懒得写注释了直接开干写完，并且进行了 streds 的测试和修正
+    ; 测试环境已经通过测试，实际上我可能都还没测试完全，虽然现在手上的全测过了
+    ; 才发现这个库没有 strcpy ，导致测试的时候浪费了一些时间
+    ; 新开了一个仓库来放：https://github.com/KUSSA-LTSC/ARGON-kpstdlib
+    ; 旧的就不用了，取消公开
+    ; 非常感谢两位资深顾问：
+    ; Deepseek V4 Flash
+    ; 英伟达的那啥模型，Ultra Super Lighting  这三个好像都用了
+    ; 大约消耗 5元鲸圆券，说实话有点贵啊感觉，就才问 50 个问题
+    ; 没用 ai 写代码，用来检查语法和一些文档查询
+    ; 枯渢霂颯
 
 update_log_end:
 
