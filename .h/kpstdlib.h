@@ -4,9 +4,9 @@
 // 开发代号：TaxiRock
 
 /*
-;KUSSA's standard library
-;源码可见，仅供免费教育研究和学习
-;Copyright (c) 2026-8086 KUSSA. All rights reserved.
+; KUSSA's standard library
+; 源码可见，仅供免费学习，不保证代码质量
+; Copyright (c) 2026-8086 KUSSA. All rights reserved.
 */
 
 // kpstdlib的C 头文件の函数声明的总文件
