@@ -6,7 +6,7 @@
 
 #define KP_STDEX_H
 
-#include "kpstdef.h"
+#include "kpstddef.h"
 
 #include <stdio.h>
 #include <string.h>
