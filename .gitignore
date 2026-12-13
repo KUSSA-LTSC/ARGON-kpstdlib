@@ -3,4 +3,4 @@
 *.code-workspace
 settings.json
 .vscode
-.msvc.bat
+msvc.bat
