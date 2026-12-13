@@ -46,6 +46,7 @@ first_comment:
     ; nasm -f win64 .\kpstdlib.asm -o .\kpstdlib.obj 
     ; gcc -o test.exe test.c kpstdlib.obj -nostdlib -lkernel32 -luser32 -mwindows -e main -ffreestanding -fno-stack-protector -fno-asynchronous-unwind-tables -O2
     ; 注意：这份GCC的命令只是参考，或者说是我之前测试用过的编译命令，我现在用的是CL而不是GCC，所以，你如果要自己写C程序的话，不用看这GCC的编译命令
+    ; 警告：这份命令早就失效了，只是留着参考用
 
     ; cmd
     ; chcp 65001
