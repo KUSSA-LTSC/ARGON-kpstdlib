@@ -1,2 +1,6 @@
 *.exe
 *.obj
+*.code-workspace
+settings.json
+.vscode
+.msvc.bat
