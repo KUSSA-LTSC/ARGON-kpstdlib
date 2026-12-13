@@ -4,3 +4,4 @@
 settings.json
 .vscode
 msvc.bat
+test.c
