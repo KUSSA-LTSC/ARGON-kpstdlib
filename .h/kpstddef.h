@@ -2,6 +2,8 @@
 
 // Copyright (c) 2026-8086 KUSSA. All rights reserved.
 
+#include <stddef.h>
+
 #ifndef KPSTDDEF_H
 
 #define KPSTDDEF_H
