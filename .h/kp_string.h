@@ -35,4 +35,10 @@ ux kp_strstr(rp src, ux srclen, rp dst, ux dstlen);
 // 成功返回目标末尾后一字节的指针
 ux kp_movsb(rp src, ux srclen, px dst, ux dstlen);
 
+// 标量 strcpy
+// （源，源长，目标，目标长）
+// 源长给负数自动算，目标长必须填
+// 会补零，相当于 mobsb的补零版本
+ux kp_strcpy(rp src, ux srclen, uc *dst, ux dstlen);
+
 #endif

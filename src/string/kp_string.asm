@@ -315,7 +315,53 @@ k1_movsb_2611:
 
 
 
+; 标量 strcpy
+; （源，源长，目标，目标长）
+; 源长给负数自动算，目标长必须填
+; 会补零，相当于 mobsb的补零版本
+k1_strcpy_2612:
 
+    test rdx, rdx
+    jz   .error
+    jns  .havelen
+
+    kpsh rcx, r8, r9
+    adod
+    shadow
+    call kp_strlen
+    pdod
+    kpop rcx, r8, r9
+    test rax, rax
+    jz   .error
+    mov  rdx, rax
+
+.havelen:
+
+    cmp rdx, r9
+    jae .error
+
+    push rsi
+    push rdi
+
+    mov rsi, rcx
+    mov rdi, r8
+    mov rcx, rdx
+
+    rep movsb
+
+    mov byte [rdi], 0
+
+    mov rax, rdi
+    
+    pop rdi
+    pop rsi
+
+    ret
+
+.error:
+
+    xor eax, eax
+    ret
 
 
 

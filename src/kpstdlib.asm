@@ -177,6 +177,14 @@ first_comment:
                     ; StdApiWrap
                     ; DebugEditionWrap
 
+                ; OnTheWay:
+
+                    ; nothing~
+
+                ; Shelved:
+
+                    ; Zreg
+
                 ; Unknown:
 
                     ; Database
@@ -327,6 +335,7 @@ kpic_global_list:
         global kp_memcmp
         global kp_strstr
         global kp_movsb
+        global kp_strcpy
 
     .string_end:
 
@@ -414,6 +423,8 @@ kp_string:
     ksjf kpic_string, strstr, kp
     ; movsb
     ksjf kpic_string, movsb, kp
+    ; strcpy
+    ksjf kpic_string, strcpy, kp
 
 kp_string_end:
 
@@ -498,6 +509,7 @@ kpic_string:
     .memcmp dq k1_memcmp_2610
     .strstr dq k1_strstr_2611
     .movsb  dq k1_movsb_2611
+    .strcpy dq k1_strcpy_2612
 
 kpic_string_end:
 
