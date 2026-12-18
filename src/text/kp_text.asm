@@ -952,7 +952,10 @@ k1_streds_2612:
         je  .c
         cmp byte [r12+1], ('s')
         je  .s
-        ; cmp byte [r12+1], ('$')
+        cmp byte [r12+1], ('k')
+        je  .k
+        cmp byte [r12+1], ('p')
+        je  .p
         jmp .unknown
 
         .onedoller:
@@ -1087,6 +1090,23 @@ k1_streds_2612:
 
         msm rbx, 32, r12
         msm rbx, 48, r14
+
+        jmp .main
+
+        .k:
+
+        add r12, 3
+        msm rbx, 32, r12
+        add r11, 8
+        msm rbx, 64, r11
+
+        jmp .main
+
+        .p:
+
+        add r12, 2
+        mov r11, [r11]
+        msm rbx, 64, r11
 
         jmp .main
 
