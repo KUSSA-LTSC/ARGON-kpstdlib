@@ -1105,6 +1105,7 @@ k1_streds_2612:
         .p:
 
         add r12, 2
+        msm rbx, 32, r12
         mov r11, [r11]
         msm rbx, 64, r11
 
@@ -1112,8 +1113,10 @@ k1_streds_2612:
 
         .unknown:
 
-        inc r12
+        add r12, 2
         msm rbx, 32, r12
+        add r11, 8
+        msm rbx, 64, r11
         jmp .main
 
 

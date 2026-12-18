@@ -54,7 +54,7 @@ ix kp_chks_atoi(const uc *str, ux len);
 // （源，标志，目标起始，目标缓冲区长）
 // 标志目前给 0就行
 // 失败返回 0
-// $d$s$c$u$$
+// $d$s$c$u$$$p$kX
 // 成功返回应该是末尾指针
 uc *kp_streds(rp src, ux bitmap, uc *dst, ux dstlen, ...);
 
