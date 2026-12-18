@@ -8,8 +8,6 @@
 
 #define KPSTDDEF_H
 
-#define nl 0
-
 typedef unsigned long long ux;
 typedef signed long long ix;
 typedef void *px;

@@ -37,7 +37,7 @@ ux ke_stcdir(void)
 
     // 强制临时变量
     // 获取文件名
-    ux n = GetModuleFileNameW(nl, filename, MAX_PATH);
+    ux n = GetModuleFileNameW(0, filename, MAX_PATH);
     // 处理
     { // 错误处理
         if (n == 0)
