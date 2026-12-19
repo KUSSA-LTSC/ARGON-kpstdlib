@@ -1,6 +1,6 @@
 ; kpstdlib.asm
 
-; 版本：0.2.23.2612
+; 版本：0.2.24.2612
 ; 开发代号：TaxiRock
 
 ; 不是和 UCRT 水火不容，是我不满意的函数才会自己写
@@ -11,8 +11,8 @@ section .data
 
     KP_STR      db 'KPSTDLIB',0
     KP_VER      db 'VERSIOON:',0
-    VERSION     dw 0,2,23,2612
-    VER_STR     db '0.2.23.2612',0
+    VER_STR     db '0.2.24.2612',0
+    VERSION     dw 0,2,24,2612
     build_date: db 'BUILD_TIME:',0, __DATE__, 0
     build_time: db __TIME__, 0
 
@@ -734,6 +734,13 @@ update_log:
     ; 精简主文件的体积，并且去掉过时的信息
     ; 让 AI 写了个 PY 脚本来合并头文件
     ; 现在默认生成的产物在 .DIST  文件夹
+
+    ; 发行测试
+    ; 版本：0.2.24.2612
+    ; 开发代号：TaxiRock
+    ; 在 github 上进行发行测试
+    ; 标签直接使用版本号？
+    ; 不作为正常发行版本
 
 update_log_end:
 
