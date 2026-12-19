@@ -14,7 +14,7 @@ combine.py  (放在仓库根)
   - 靠 #ifndef 宏名去重，处理 kp_zini.h -> kpstdlib.h 的环
 
 用法：
-    python combine.py .h\kpstdlib.h .h\KPSTDLIB_all.h
+    python combine.py .h\\kpstdlib.h .h\\KPSTDLIB_all.h
 """
 
 import re
