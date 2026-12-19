@@ -13,7 +13,7 @@ section .data
     KP_VER      db 'VERSIOON:',0
     VERSION     dw 0,2,23,2612
     VER_STR     db '0.2.23.2612',0
-    build_date: db 'BUILD_TIME:',0 __DATE__, 0
+    build_date: db 'BUILD_TIME:',0, __DATE__, 0
     build_time: db __TIME__, 0
 
 section .text
