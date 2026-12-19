@@ -4,7 +4,7 @@
 ; 源码可见，仅供免费学习，不保证代码质量
 ; Copyright (c) 2026-8086 KUSSA. All rights reserved.
 
-; 早期更新日志（更早的不放）：
+; 早期更新日志（更早的 LEGACY_KPSTDLIB.ASM 的不放）：
 
 ; 2026年10月31日
 
