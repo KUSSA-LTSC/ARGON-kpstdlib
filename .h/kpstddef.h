@@ -32,8 +32,12 @@ typedef struct kpstruct
 {
     ux kbol;
     ux koto;
-}kp;
+} kp;
 
+typedef px HEATBASE;
+typedef ux KFLAGS;
+
+typedef void kk;
 
 // #define kk void
 

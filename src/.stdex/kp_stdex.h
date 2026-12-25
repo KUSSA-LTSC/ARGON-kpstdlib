@@ -17,6 +17,7 @@
 // 内部包含：
 
 #include "zini\kp_zini.h"
+#include "heat\kp_heat.h"
 
 // 通用部分：
 

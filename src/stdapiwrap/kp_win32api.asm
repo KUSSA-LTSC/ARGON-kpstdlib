@@ -18,13 +18,13 @@ section .data
     warning     db L('Warning:'),0,0
     information db L('Info:'),0,0
 
-section kw code
+section .text
 
-kp_exit_2610:
+kp_exit:
     jmp ExitProcess
 
 ; （句柄，内容）
-kp_error_2611:
+kp_error:
 
     lea r8, [errortitle]
     mov r9, MB_ICONERROR
@@ -32,7 +32,7 @@ kp_error_2611:
     jmp MessageBoxW
 
 ; （句柄，内容）
-kp_yesno_2611:
+kp_yesno:
 
     lea r8, [question]
     mov r9, (MB_ICONQUESTION + MB_YESNO)
@@ -40,7 +40,7 @@ kp_yesno_2611:
     jmp MessageBoxW
 
 ; （句柄，内容）
-kp_warn_2611:
+kp_warn:
 
     lea r8, [warning]
     mov r9, MB_ICONWARNING
@@ -48,7 +48,7 @@ kp_warn_2611:
     jmp MessageBoxW
 
 ; （句柄，内容）
-kp_info_2611:
+kp_info:
 
     lea r8, [information]
     mov r9, MB_ICONINFORMATION
@@ -56,7 +56,7 @@ kp_info_2611:
     jmp MessageBoxW
 
 ; （句柄，内容）
-kp_okc_2611:
+kp_okc:
 
     lea r8, [question]
     mov r9, (MB_ICONQUESTION + MB_OKCANCEL)

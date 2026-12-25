@@ -315,17 +315,7 @@ global_initfunc_end:
 
 kpic_global_list:
 
-    ; 字符串、内存
-    .string:
-
-        global kp_strlen
-        global kp_strchr
-        global kp_memcmp
-        global kp_strstr
-        global kp_movsb
-        global kp_strcpy
-
-    .string_end:
+    func_global:
 
     ; 基础 win32api 封装
     .win32api:
@@ -338,6 +328,30 @@ kpic_global_list:
         global kp_okc
 
     .win32api_end:
+
+    ; 汇编操作提供
+    .joker:
+
+    global kp_lodq
+    global kp_stoq
+    global kp_add
+    global kp_ptradd
+
+    .joker_end:
+
+    kpic_global:
+
+    ; 字符串、内存
+    .string:
+
+        global kp_strlen
+        global kp_strchr
+        global kp_memcmp
+        global kp_strstr
+        global kp_movsb
+        global kp_strcpy
+
+    .string_end:
 
     ; 文本处理
     .text:
@@ -379,10 +393,17 @@ kpic_global_list_end:
 
 include_file_list:
 
-; 字符串、内存
-%include 'string\kp_string.asm'
+FUNC_INCLUDE:
+
 ; 基础 win32api 封装
 %include 'stdapiwrap\kp_win32api.asm'
+; 汇编操作提供
+%include 'joker\kp_joker.asm'
+
+KPIC_INCLUDE:
+
+; 字符串、内存
+%include 'string\kp_string.asm'
 ; 文本处理
 %include 'text\kp_text.asm'
 ; 时间
@@ -415,25 +436,6 @@ kp_string:
     ksjf kpic_string, strcpy, kp
 
 kp_string_end:
-
-section kpifuncs code
-
-kp_win32api:
-
-    ; ExitProcess
-    ksjf kpic_win32api, exit, kp 
-    ; ErrorMsgBox
-    ksjf kpic_win32api, error, kp
-    ; YesNoMsgBox
-    ksjf kpic_win32api, yesno, kp
-    ; WarningMsgBox
-    ksjf kpic_win32api, warn, kp
-    ; InformationMsgBox
-    ksjf kpic_win32api, info, kp
-    ; OkCannelMsgBox
-    ksjf kpic_win32api, okc, kp
-
-kp_win32api_end:
 
 section kpifuncs code
 
@@ -500,17 +502,6 @@ kpic_string:
     .strcpy dq k1_strcpy_2612
 
 kpic_string_end:
-
-kpic_win32api:
-
-    .exit  dq kp_exit_2610
-    .error dq kp_error_2611
-    .yesno dq kp_yesno_2611
-    .warn  dq kp_warn_2611
-    .info  dq kp_info_2611
-    .okc   dq kp_okc_2611
-
-kpic_win32api_end:
 
 kpic_text:
 
@@ -747,6 +738,30 @@ update_log:
     ; 今天耍了会游戏
     ; 基本没写啥汇编，TEST.C做了简单归档，当然，不会上传
     ; 试着用 C注册窗口，成功了，能显示
+
+; 2026年12月25日
+
+    ; 取消 kp_win32api.asm  的跳板，改为直接导出
+    ; 我发现我还是不喜欢写这玩意，今天改的太多了
+    ; git:
+        ;         Changes not staged for commit:
+        ;   (use "git add <file>..." to update what will be committed)
+        ;   (use "git restore <file>..." to discard changes in working directory)
+        ;         modified:   .h/kpstddef.h
+        ;         modified:   .h/kpstdlib.h
+        ;         modified:   src/.stdex/kp_stdex.c
+        ;         modified:   src/.stdex/kp_stdex.h
+        ;         modified:   src/.stdex/zini/kp_zini.c
+        ;         modified:   src/kpstdlib.asm
+        ;         modified:   src/stdapiwrap/kp_win32api.asm
+
+        ; Untracked files:
+        ;   (use "git add <file>..." to include in what will be committed)
+        ;         .h/kp_joker.h
+        ;         src/.stdex/heat/
+        ;         src/joker/
+
+        ; no changes added to commit (use "git add" and/or "git commit -a")
 
 update_log_end:
 

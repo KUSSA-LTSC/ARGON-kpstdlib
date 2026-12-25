@@ -18,6 +18,9 @@
 
 #define KPSTDLIB_H
 
+// Windows
+#include <windows.h>
+
 // 标准库 の 头文件
 #include <stddef.h>
 #include <iso646.h>
@@ -30,6 +33,7 @@
 #include "kp_time.h"
 #include "kp_code.h"
 #include "kp_stdwcs.h"
+#include "kp_joker.h"
 
 // stdex
 #include "kp_stdex.h"

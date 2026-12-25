@@ -17,50 +17,6 @@
 // 自我包含
 #include "kp_zini.h"
 
-// 旧版实现保留
-// 打开配置文件函数
-// 默认已经设置了目录或者提供了完整的文件名
-// （标志，文件名，缓冲区，缓冲区长度）
-// 标志默认填 0就好，失败返回 0
-/*
-ux ke_zini_load(ux bitmap, const wt *filename, uc *bu, ux buflen)
-{
-    (void)bitmap;
-    if (not buflen)
-    {
-        return 0;
-    }
-    FILE *fp = _wfopen(filename, L"rt");
-    {
-        if (fp == NULL)
-        {
-            // kp_error(nl, L"打开文件失败");
-            return 0;
-        }
-    }
-    size_t readsize = fread(bu, 1, buflen - 1, fp);
-    {
-        ui ch = fgetc(fp);
-        if (readsize == buflen - 1 && ch != EOF)
-        {
-            // kp_error(nl, L"文件太大");
-            fclose(fp);
-            return 0;
-        }
-        // ungetc(ch, fp);
-
-        bu[readsize] = '\0';
-        fclose(fp);
-    }
-    if (not ke_zini_verify(bu, kp_strlen(bu)))
-    {
-        // kp_error(nl, L"错误的配置文件");
-        return 0;
-    }
-    return 1;
-}
-*/
-
 // 打开配置文件函数
 // 默认已经设置了目录或者提供了完整的文件名
 // （标志，文件名，缓冲区，缓冲区长度）
