@@ -28,8 +28,13 @@ LPVOID ke_heat_apply(HEATBASE hb, ux size);
 // 返回布尔BOOL
 BOOL ke_heat_rush(HEATBASE hb, ux size);
 
+// 重置空间
+// （HB基址，标志）
+// 注意失败可能也会破坏数据
+BOOL ke_heat_flush(HEATBASE hb, KFLAGS flags);
+
 // 释放内存
-// （HB基址）       
+// （HB基址）
 // 用 VirtualFree 效果一样
 BOOL ke_heat_release(HEATBASE hb);
 

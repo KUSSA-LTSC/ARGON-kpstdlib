@@ -17,9 +17,13 @@ static SIZE_T AHEAD = 16 * 4096;
 HEATBASE ke_heat_create(KFLAGS flags, ux size)
 {
 
-    if (size < AHEAD)
+    if (size <= AHEAD)
     {
         size = AHEAD;
+    }
+    else
+    {
+        size = (size + 0xFFFF) bitand(compl(ux) 0xFFFF);
     }
     LPVOID hb = VirtualAlloc(0, (SIZE_T)size, MEM_RESERVE, PAGE_READWRITE);
     if (hb == NULL)
@@ -90,6 +94,30 @@ BOOL ke_heat_rush(HEATBASE hb, ux size)
     {
         return FALSE;
     }
+}
+
+// 重置空间
+// （HB基址，标志）
+// 注意失败可能也会破坏数据
+BOOL ke_heat_flush(HEATBASE hb, KFLAGS flags)
+{
+    ux *p = (ux *)hb;
+    ux size = p[1];
+    LPVOID g = (LPVOID)VirtualFree((LPVOID)hb, (SIZE_T)size, MEM_DECOMMIT);
+    if (g == NULL)
+    {
+        return FALSE;
+    }
+    g = VirtualAlloc((LPVOID)hb, (SIZE_T)AHEAD, MEM_COMMIT, PAGE_READWRITE);
+    if (g == NULL)
+    {
+        return FALSE;
+    }
+    p[0] = flags;
+    p[1] = size;
+    p[2] = (ux)p + AHEAD;
+    p[3] = (ux)((ux)p + 4 * sizeof(ux));
+    return TRUE;
 }
 
 // 释放内存
