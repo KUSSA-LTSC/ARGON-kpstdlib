@@ -103,12 +103,12 @@ BOOL ke_heat_flush(HEATBASE hb, KFLAGS flags)
 {
     ux *p = (ux *)hb;
     ux size = p[1];
-    LPVOID g = (LPVOID)VirtualFree((LPVOID)hb, (SIZE_T)size, MEM_DECOMMIT);
-    if (g == NULL)
+    BOOL b = VirtualFree((LPVOID)hb, (SIZE_T)size, MEM_DECOMMIT);
+    if (b == FALSE)
     {
         return FALSE;
     }
-    g = VirtualAlloc((LPVOID)hb, (SIZE_T)AHEAD, MEM_COMMIT, PAGE_READWRITE);
+    LPVOID g = VirtualAlloc((LPVOID)hb, (SIZE_T)AHEAD, MEM_COMMIT, PAGE_READWRITE);
     if (g == NULL)
     {
         return FALSE;

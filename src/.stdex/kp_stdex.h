@@ -26,4 +26,9 @@
 // 只能判断返回 0为失败！
 ux ke_stcdir(void);
 
+
+// 程序中止
+// （句柄，退出码，错误信息，附加结构）
+void ke_abort(HINSTANCE hInstance, ui exitcode, const uc *msg, px streds_vals);
+
 #endif
