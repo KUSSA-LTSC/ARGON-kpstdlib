@@ -4,7 +4,12 @@
 
 #include "kpstdlib.h"
 
+// 它不叫 arena，叫 heat ，因为用多就会热，然后 rush ，着急，程序员会出汗，最后 release
+
+// 步进量
 static SIZE_T AHEAD = 16 * 4096;
+
+// 所有提交都会向上取整到 4KB
 
 // 据说是竞技场
 // （标志，大小）
@@ -35,6 +40,9 @@ HEATBASE ke_heat_create(KFLAGS flags, ux size)
     return hb;
 }
 
+// 切下分配空间
+// （HB基址，大小）
+// 返回的指针就能用
 LPVOID ke_heat_apply(HEATBASE hb, ux size)
 {
 
@@ -63,4 +71,31 @@ LPVOID ke_heat_apply(HEATBASE hb, ux size)
     ((ux *)hb)[2] = (ux)np;
     ((ux *)hb)[3] = (ux)wp;
     return p;
+}
+
+// 提前提交
+// （HB基址，大小）
+// 返回布尔BOOL
+BOOL ke_heat_rush(HEATBASE hb, ux size)
+{
+    px ed = (px)(((ux *)hb)[2]);
+    px np = (px)(((size + 4095) bitand(compl(ux) 0xFFF)) + (ux)ed);
+    LPVOID b = VirtualAlloc(ed, (SIZE_T)((ux)np - (ux)ed), MEM_COMMIT, PAGE_READWRITE);
+    if (b)
+    {
+        ((ux *)hb)[2] = (ux)np;
+        return TRUE;
+    }
+    else
+    {
+        return FALSE;
+    }
+}
+
+// 释放内存
+// （HB基址）
+// 用 VirtualFree 效果一样
+BOOL ke_heat_release(HEATBASE hb)
+{
+    return VirtualFree(hb, 0, MEM_RELEASE);
 }
