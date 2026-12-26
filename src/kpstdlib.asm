@@ -1,6 +1,6 @@
 ; kpstdlib.asm
 
-; 版本：0.2.24.2612
+; 版本：0.2.25.2612
 ; 开发代号：TaxiRock
 
 ; 不是和 UCRT 水火不容，是我不满意的函数才会自己写
@@ -11,8 +11,8 @@ section .data
 
     KP_STR      db 'KPSTDLIB',0
     KP_VER      db 'VERSIOON:',0
-    VER_STR     db '0.2.24.2612',0
-    VERSION     dw 0,2,24,2612
+    VER_STR     db '0.2.25.2612',0
+    VERSION     dw 0,2,25,2612
     build_date: db 'BUILD_TIME:',0, __DATE__, 0
     build_time: db __TIME__, 0
 
