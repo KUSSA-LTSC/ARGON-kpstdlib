@@ -175,7 +175,8 @@ k1_atou_2611:
     jns  .havelen
 
     push rcx
-    kall kp_strlen, rcx
+    ; kall kp_strlen, rcx
+    call kp_strlen
     pop  rcx
 
     mov  rdx, rax
