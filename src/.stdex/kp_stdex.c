@@ -127,4 +127,8 @@ void ke_abort(HINSTANCE hInstance, ui exitcode, const uc *msg, px streds_vals)
 
     剪切前面的部分更新日志，没有保留第一条
 
+2026年12月27日
+
+    我好懒啊，昨天都没写日志，算了就不写吧
+
 */
