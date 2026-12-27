@@ -18,6 +18,7 @@
 
 #include "zini\kp_zini.h"
 #include "heat\kp_heat.h"
+#include "file\kp_file.h"
 
 // 通用部分：
 

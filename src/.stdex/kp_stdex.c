@@ -25,6 +25,7 @@
 
 #include "zini\kp_zini.c"
 #include "heat\kp_heat.c"
+#include "file\kp_file.c"
 
 // 通用部分：
 
