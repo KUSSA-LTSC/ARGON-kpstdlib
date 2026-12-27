@@ -1,5 +1,7 @@
+:: kpic.bat
 @echo off
 chcp 65001 >nul
+echo kpic.bat 构建脚本
 
 set "ORIG=%CD%"
 cd /d "%~dp0"
