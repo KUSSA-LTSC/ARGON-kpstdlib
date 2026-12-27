@@ -5,7 +5,7 @@
 
 ; 不是和 UCRT 水火不容，是我不满意的函数才会自己写
 ; 文本编码只支持 ASCII，UTF8通常能用，但是那是意外的支持
-; 通常只能检查返回 0来判断失败，不过，特殊的例如 kp_memcmp除外
+; 通常只能检查返回 0来判断失败，特殊的除外，千万不能用 IF 检查 TRUE 以为成功
 
 section .data
 
@@ -23,6 +23,8 @@ first_comment:
 ; KUSSA's standard library
 ; 源码可见，仅供免费学习，不保证代码质量
 ; Copyright (c) 2026-8086 KUSSA. All rights reserved.
+
+; 旧版声明：
 
     ; 这是什么：一个NASM项目（废话）
     ; 用来干嘛：为了用来写C代码
@@ -43,7 +45,9 @@ first_comment:
     ; 它性能会比CRT更好吗：不会，差不少，可能某些激进的函数会快一点点点，但是UCRT的话真的实在太保守啦
     ; 现在我觉得它可能性能比 CRT会好，微软太仁慈啦，很多函数写得跟个保姆一样（2026年11月21日）
 
-;bash:
+    ; （2026年12月27日）这份声明已经差不多是我四个月前写的了，现在都还没有正式的文档，对于新的说明，只想了解函数如何调用的话，直接看总头文件即可
+
+;bash（其实是 CMD命令提示符）:
 
     ; nasm -f win64 .\kpstdlib.asm -o .\kpstdlib.obj 
     ; gcc -o test.exe test.c kpstdlib.obj -nostdlib -lkernel32 -luser32 -mwindows -e main -ffreestanding -fno-stack-protector -fno-asynchronous-unwind-tables -O2
@@ -64,6 +68,8 @@ first_comment:
         ; 5.没有头文件的这个库，你需要自己准备，或者让AI写，或者直接写extern，本身不需要，但是和CRT以及系统API兼容，但是链接的时候必须要kernel32和user32
         ; 6.这份代码是免费观看的，但是不是开源，也没有许可证
         ; 7.链接：https://github.com/KUSSA-LTSC/ARGON-kpstdlib
+
+; 现在处于开发版本：
 
     ; 开发版本：
 
@@ -275,7 +281,7 @@ first_comment:
     ; 新增一个函数要注意什么：
 
         ; 1.检查这主文件有没有包含这个文件
-        ; 2.检查这个文件有没包含kpstddef定义
+        ; 2.检查这个文件有没包含 kpstddef 定义
         ; 3.检查这个文件有没包含这个函数的声明
         ; 4.检查这个文件有没包含这个函数的实现
         ; 5.检查这个文件有没包含这个函数的初始化
@@ -768,6 +774,10 @@ update_log:
     ; Playing:  《エメラルド》-ファジーロジック
     ; 总算把简单的内存分配做完
     ; 目前在自己的机器上通过了测试
+
+; 2026年12月27日
+
+    ; 文档工作
 
 update_log_end:
 

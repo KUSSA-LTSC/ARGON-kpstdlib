@@ -79,7 +79,7 @@ ux ke_stcdir(void)
 
 // 程序中止
 // （句柄，退出码，错误信息，附加结构）
-void ke_abort(HINSTANCE hInstance, ui exitcode, const uc *msg, px streds_vals)
+void ke_abort(HWND hWnd, ui exitcode, const uc *msg, px streds_vals)
 {
     ux csize = 32 * 1024;
     HEATBASE hb = ke_heat_create(0, csize);
@@ -92,9 +92,9 @@ void ke_abort(HINSTANCE hInstance, ui exitcode, const uc *msg, px streds_vals)
         const uc *nbstr = (const uc *)"错误码：$u，程序退出……";
         kp_streds(nbstr, 0, buf, 64, exitcode);
         kp_u8wc(buf, (ux)-1, wbuf, 128);
-        MessageBoxW((HWND)hInstance, L"申请内存失败，报错无法正常打印", L"错误", MB_OK | MB_ICONERROR);
+        MessageBoxW((HWND)hWnd, L"申请内存失败，报错无法正常打印", L"错误", MB_OK | MB_ICONERROR);
         MessageBoxW(
-            (HWND)hInstance,
+            (HWND)hWnd,
             wbuf,
             L"程序退出……",
             MB_OK | MB_ICONERROR);
@@ -104,7 +104,7 @@ void ke_abort(HINSTANCE hInstance, ui exitcode, const uc *msg, px streds_vals)
     kp_streds(msg, (ux)-1, (uc *)p, size, streds_vals);
     px pp = ke_heat_apply(hb, wsize);
     kp_u8wc(p, (ux)-1, (wt *)pp, wsize);
-    MessageBoxW((HWND)hInstance, (wt *)pp, L"程序退出……", MB_OK | MB_ICONERROR);
+    MessageBoxW((HWND)hWnd, (wt *)pp, L"程序退出……", MB_OK | MB_ICONERROR);
     ke_heat_release(hb);
     ExitProcess((UINT)exitcode);
 }
