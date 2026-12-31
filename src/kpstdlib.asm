@@ -801,6 +801,8 @@ update_log:
     ; 想要的功能只写出来仅仅一个
     ; 不过剩下的丢给明年吧
 
+    ; 已提交 BOCCHI 仓库
+
 update_log_end:
 
 file_end:
