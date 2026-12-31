@@ -35,9 +35,17 @@ typedef struct kpstruct
 } kp;
 
 typedef px HEATBASE;
+typedef px TAXIBASE;
 typedef ux KFLAGS;
 
 typedef void kk;
+
+
+// 让 AI 写的宏
+// KPIFARGS：把参数列表自动打包成数组并计算字节数
+// 用法：ke_if(cond, func, KPIFARGS(arg1, arg2, ...))
+#define KPIFARGS(...) sizeof((ux[]){__VA_ARGS__}), &(ux[]){__VA_ARGS__}
+#define PX(x) ((ux)((px)(x)))
 
 // #define kk void
 

@@ -15,6 +15,8 @@ HANDLE ke_file_open(LPCWSTR lpFileName, DWORD dwShareMode, DWORD dwCreateDescrip
 // 读文件
 // （句柄，缓冲区，读取字节数，实际读取字节数）
 // 默认没有异步，支持超过 4GB的文件
+// 实际读取字节数的内容必须先初始化成全 0
+// 这个函数只能在 8664 小端序上正常工作
 BOOL ke_file_read(HANDLE hFile, LPVOID lpBuffer, ux nNumberOfBytesRead, ux *lpNumberOfBytesRead)
 {
     if (nNumberOfBytesRead <= 0xFFFFFFFF)

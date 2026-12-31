@@ -110,6 +110,15 @@ void ke_abort(HWND hWnd, ui exitcode, const uc *msg, px streds_vals)
     ExitProcess((UINT)exitcode);
 }
 
+kp ke_if(int cond, px func, ux argsize, px args)
+{
+    if (not cond)
+    {
+        return (kp){0, 0};
+    }
+    return (kp){1, kp_portal(func, argsize, args)};
+}
+
 // 更新日志：
 
 /*
