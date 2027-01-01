@@ -6,6 +6,10 @@
 
 HANDLE ke_cmd_get(kk)
 {
+    if (GetStdHandle(STD_OUTPUT_HANDLE) != NULL)
+    {
+        return GetStdHandle(STD_OUTPUT_HANDLE);
+    }
     BOOL b = AttachConsole(ATTACH_PARENT_PROCESS);
     if (b)
     {

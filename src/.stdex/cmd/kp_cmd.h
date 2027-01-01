@@ -11,4 +11,6 @@
 
 HANDLE ke_cmd_get(kk);
 
+BOOL ke_cmd_utf8(kk);
+
 #endif 
