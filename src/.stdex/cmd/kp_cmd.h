@@ -1,0 +1,14 @@
+// kp_cmd.h
+
+// Copyright (c) 2026-8086 KUSSA. All rights reserved.
+
+#include <kpstdlib.h>
+
+#ifndef KP_CMD_H
+#define KP_CMD_H
+
+
+
+HANDLE ke_cmd_get(kk);
+
+#endif 
