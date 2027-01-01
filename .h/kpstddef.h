@@ -2,8 +2,6 @@
 
 // Copyright (c) 2026-8086 KUSSA. All rights reserved.
 
-#include <stddef.h>
-
 #ifndef KPSTDDEF_H
 
 #define KPSTDDEF_H
@@ -19,10 +17,10 @@ typedef signed int ii;
 typedef unsigned char uc;
 typedef signed char ic;
 
-typedef wchar_t wt;
 
 typedef unsigned short us;
 typedef signed short is;
+typedef us wt;
 
 // kp 通用返回结构体
 // kbol：状态，当 bool 用，只能用 0来判断失败

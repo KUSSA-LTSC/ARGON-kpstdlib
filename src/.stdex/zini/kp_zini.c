@@ -8,9 +8,9 @@
 
 #include "kpstdlib.h"
 
-#include <stdio.h>
-#include <string.h>
-#include <wchar.h>
+// #include <stdio.h>
+// #include <string.h>
+// #include <wchar.h>
 
 #include <windows.h>
 

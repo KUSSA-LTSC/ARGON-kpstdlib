@@ -607,6 +607,7 @@ kpicinit:
 
     ; apartinitfuc
     call .string
+    call .stdwcs
 
     mov eax, 1
     pop rbx

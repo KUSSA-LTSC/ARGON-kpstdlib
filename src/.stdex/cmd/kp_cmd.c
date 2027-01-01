@@ -28,3 +28,10 @@ BOOL ke_cmd_utf8(kk)
     BOOL in = SetConsoleCP(CP_UTF8);
     return (out and in) ? TRUE : FALSE;
 }
+
+ux ke_cmd_out(HANDLE hout, const wt *str)
+{
+    ux a = 0;
+    WriteConsoleW(hout, str, (DWORD)kp_wcslen(str), (LPDWORD)&a, NULL);
+    return a;
+}
