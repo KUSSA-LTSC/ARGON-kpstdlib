@@ -32,7 +32,7 @@ del kp_nasm.obj
 del kp_stdex.obj
 
 echo === 4. 编译业务代码并链接生成 test.exe ===
-cl /nologo /O1 /favor:INTEL64 /SUBSYSTEM /utf-8 test.c "%LIB_OBJ%" /I .h\ /I src\.stdex\ /link kernel32.lib user32.lib gdi32.lib
+cl /nologo /O1 /favor:INTEL64 /utf-8 test.c "%LIB_OBJ%" /I .h\ /I src\.stdex\ /link /SUBSYSTEM:CONSOLE kernel32.lib user32.lib gdi32.lib
 if errorlevel 1 goto :fail
 
 del test.obj
