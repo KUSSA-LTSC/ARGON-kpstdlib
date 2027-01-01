@@ -32,6 +32,67 @@ k1_wcslen_2612:
 
 
 
+;查找第一个字符，返回（索引+1），如果查找的字符是\0则返回wcslen
+;（留空，源，源码元数，单宽字符）
+;长度给负数自动算，但是要保证0结尾，返回0表示没找到
+k1_wcschr_2701:
+
+    test rdx, rdx
+    jz   .np
+
+    mov  rcx, rdx
+    test r9w, r9w
+    ;来都来了
+    jz   kp_wcslen
+
+    test r8, r8
+    jz   .np
+    jns  .havelen
+    
+    push rcx
+    push rdx
+    push r9
+
+    sub rsp, 32
+
+    call kp_wcslen
+    mov  r8, rax
+
+    add rsp, 32
+
+    pop r9
+    pop rdx
+    pop rcx
+
+.havelen:
+
+    mov rcx, r8
+    mov ax,  r9w
+    mov r9,  rdx
+
+    push rdi
+    mov  rdi, rdx
+
+    repne scasw
+    jne .nf
+
+    lea rax, [rdi]
+    sub rax, r9
+    shr rax, 1
+
+    pop rdi
+    ret
+
+.nf:
+    pop rdi
+.np:
+    xor rax, rax
+    ret
+
+
+
+
+
 section k7 code
 k7_wcslen_2612:
 

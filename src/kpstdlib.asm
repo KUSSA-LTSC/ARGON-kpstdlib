@@ -1,6 +1,6 @@
 ; kpstdlib.asm
 
-; 版本：0.2.26.2612
+; 版本：0.2.27.2612
 ; 开发代号：TaxiRock
 
 ; 不是和 UCRT 水火不容，是我不满意的函数才会自己写
@@ -11,7 +11,7 @@ section .data
 
     KP_STR      db 'KPSTDLIB',0
     KP_VER      db 'VERSIOON:',0
-    VER_STR     db '0.2.26.2612',0
+    VER_STR     db '0.2.27.2612',0
     ; VERSION     dw 0,2,25,2612
     build_date: db 'BUILD_TIME:',0, __DATE__, 0
     build_time: db __TIME__, 0
@@ -393,6 +393,7 @@ kpic_global_list:
     .stdwcs:
 
         global kp_wcslen
+        global kp_wcschr
     
     .stdwcs_end:
 
@@ -494,6 +495,9 @@ kp_stdwcs:
     ; wcslen
     ksjf kpic_stdwcs, wcslen, kp
 
+    ; wcschr
+    ksjf kpic_stdwcs, wcschr, kp
+
 
 section .data
 
@@ -539,6 +543,7 @@ kpic_code_end:
 kpic_stdwcs:
 
     .wcslen dq k1_wcslen_2612
+    .wcschr dq k1_wcschr_2701
 
 kpic_stdwcs_end:
     

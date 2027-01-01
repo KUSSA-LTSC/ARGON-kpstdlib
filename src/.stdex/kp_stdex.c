@@ -56,7 +56,15 @@ ux ke_stcdir(void)
         }
     }
     // 去掉文件名
-    wt *p = wcsrchr(filename, L'\\');
+    // wt *p = wcsrchr(filename, L'\\');
+    wt *p = NULL;
+    for (wt *q = filename; *q; q++)
+    {
+        if (*q == L'\\')
+        {
+            p = q;
+        }
+    }
     // 设置目录
     {
         if (p)
