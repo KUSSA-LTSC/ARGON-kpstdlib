@@ -775,6 +775,11 @@ k1_streds_2612:
 
     ; 准备阶段
     cld
+
+    ; 2027年1月2日：空跑算长度
+    bt rdx, 0
+    jc k1_streds_dryrun_2701
+
     cmp r9, 1
     jna .prerr
     
@@ -944,7 +949,7 @@ k1_streds_2612:
         ; 美元符号
         .dollar:
         cmp byte [r12+1], ('$')
-        je  .onedoller
+        je  .onedollar
         cmp byte [r12+1], ('u')
         je  .u
         cmp byte [r12+1], ('d')
@@ -959,7 +964,7 @@ k1_streds_2612:
         je  .p
         jmp .unknown
 
-        .onedoller:
+        .onedollar:
         mov byte [r14],   ('$')
         mov byte [r14+1], 0
 
@@ -1098,6 +1103,7 @@ k1_streds_2612:
 
         add r12, 3
         msm rbx, 32, r12
+        lsm rbx, 64, r11
         add r11, 8
         msm rbx, 64, r11
 
@@ -1107,6 +1113,7 @@ k1_streds_2612:
 
         add r12, 2
         msm rbx, 32, r12
+        lsm rbx, 64, r11
         mov r11, [r11]
         msm rbx, 64, r11
 
@@ -1116,6 +1123,7 @@ k1_streds_2612:
 
         add r12, 2
         msm rbx, 32, r12
+        lsm rbx, 64, r11
         add r11, 8
         msm rbx, 64, r11
         jmp .main
@@ -1160,5 +1168,282 @@ k1_streds_2612:
     .gdlen:
         mov rdi, r15
         sub rdi, r14
+        ret
+
+; streds dryrun 长度计算
+; 最后修订日期：2027年1月2日
+; 如果它的日期比 streds 更早，可能有长度计算错误
+k1_streds_dryrun_2701:
+
+    ; 没有第一个 prerr，直接算长度
+
+    kpsh rcx, rdx, r8, r9
+    adod
+    shadow
+    call kp_strlen
+    pdod
+    kpop rcx, rdx, r8, r9
+
+    test rax, rax
+    jnz  .sav
+
+    ; prenul:
+    mov eax, 1
+    ret
+
+.sav:
+
+    lea  r11, [rsp+40]
+    kpsh r12, r13, r14, r15
+    prbp
+    ; 返回地址
+    ; R12 R13 R14 R15
+    ; RBP       【RSP指向这里】
+    sub  rsp, 120
+    ; 先开大概这么多吧
+    push rbx
+    mov  rbx, rsp
+    
+    mov [rbx+8],  rbp
+    mov [rbx+16], rdi
+    mov [rbx+24], rsi
+
+    ; 目前直接用 rdx来放源长
+    mov rdx, rax
+
+    msm rbx, 32, rcx
+    msm rbx, 40, rdx
+    ; msm rbx, 48, r8
+    ; msm rbx, 56, r9
+    msm rbx, 64, r11
+
+    ; 快速判断
+    ; 注意这里的 rax  还是源  strlen
+    adod
+    shadow
+    mov  r8,  rdx
+    mov  rdx, rcx
+    mov  r9,  ('$')
+    xor  ecx, ecx
+    call kp_strchr
+    pdod
+
+    lsm rbx, 32, rcx
+    mov r12, rcx
+    lsm rbx, 40, rdx
+    add rdx, rcx
+    msm rbx, 40, rdx
+    mov r13, rdx
+
+    test rax, rax
+    jnz  .nofast
+
+    lsm rbx, 8, rbp
+    lsm rbx, 16, rdi
+    lsm rbx, 24, rsi
+    mov rbx, [rbx]
+
+    mov rax, r13
+    sub rax, r12
+    inc rax
+    
+    pdod
+    kpop r12, r13, r14, r15
+    ret
+
+
+.nofast:
+    xor edi, edi
+    ; 在长度计算中， rdi被用来存累计长度
+
+.main:
+    call .gslen
+    test rsi, rsi
+    jz   .succexit
+    js   .failexit
+
+    cmp byte [r12], ('$')
+    je  .dollar
+
+        adod
+        xor  ecx, ecx
+        mov  rdx, r12
+        mov  r8,  rsi
+        mov  r9,  ('$')
+        shadow
+        call kp_strchr
+        pdod
+
+    test rax, rax
+    jz   .lastone
+
+    dec rax
+    jz  .main
+
+    ; 计算中间的
+    add rdi, rax
+    add r12, rax
+
+    jmp .main
+
+
+.lastone:
+    add rdi, rsi
+    jmp .succexit
+
+.dollar:
+        cmp byte [r12+1], ('$')
+        je  .onedollar
+        cmp byte [r12+1], ('u')
+        je  .u
+        cmp byte [r12+1], ('d')
+        je  .d
+        cmp byte [r12+1], ('c')
+        je  .c
+        cmp byte [r12+1], ('s')
+        je  .s
+        cmp byte [r12+1], ('k')
+        je  .k
+        cmp byte [r12+1], ('p')
+        je  .p
+        jmp .unknown
+
+        .onedollar:
+        inc rdi
+        add r12, 2
+        jmp .main
+
+        .u:
+        lsm rbx, 64, r11
+        mov rcx, [r11]
+        add r11, 8
+        msm rbx, 64, r11
+
+        adod
+        shadow
+        ; mov rcx, rax
+        lea  rdx, [rbx+96]
+        call kp_utoa
+        pdod
+
+        sub rax, rbx
+        sub rax, 96
+        add rdi, rax
+
+        add r12, 2
+        jmp .main
+        
+        .d:
+        lsm rbx, 64, r11
+        mov rcx, [r11]
+        add r11, 8
+        msm rbx, 64, r11
+
+        adod
+        shadow
+        ; mov rcx, rax
+        lea  rdx, [rbx+96]
+        call kp_itoa
+        pdod
+
+        sub rax, rbx
+        sub rax, 96
+        add rdi, rax
+
+        add r12, 2
+        jmp .main
+
+        .c:
+        lsm rbx, 64, r11
+        add r11, 8
+        msm rbx, 64, r11
+
+        inc rdi
+        add r12, 2
+
+        jmp .main
+
+        .s:
+        lsm rbx, 64, r11
+        mov rsi, [r11]
+        ; 注意这里是 rsi
+        add r11, 8
+        msm rbx, 64, r11
+
+        adod
+        mov  rcx, rsi
+        shadow
+        call kp_strlen
+        pdod
+
+        add rdi, rax
+        add r12, 2
+
+        jmp .main
+
+        .k:
+        add r12, 3
+        lsm rbx, 64, r11
+        add r11, 8
+        msm rbx, 64, r11
+
+        jmp .main
+
+        .p:
+        add r12, 2
+        lsm rbx, 64, r11
+        mov r11, [r11]
+        msm rbx, 64, r11
+
+        jmp .main
+        
+        .unknown:
+        add r12, 2
+        lsm rbx, 64, r11
+        add r11, 8
+        msm rbx, 64, r11
+
+        jmp .main
+
+
+.succexit:
+
+    ; mov rax, rdi
+    lea rax, [rdi+1]
+
+    lsm rbx, 8, rbp
+    lsm rbx, 16, rdi
+    lsm rbx, 24, rsi
+    mov rbx, [rbx]
+
+    pdod
+    kpop r12, r13, r14, r15
+    ret
+
+; 默认失败
+.failexit:
+    lsm rbx, 8, rbp
+    lsm rbx, 16, rdi
+    lsm rbx, 24, rsi
+    mov rbx, [rbx]
+    
+    xor eax, eax
+
+    pdod
+    kpop r12, r13, r14, r15
+    ret
+
+
+
+
+
+
+
+; 子函数区域
+
+    ; 获取源长，破坏 rsi
+    .gslen:
+        mov rsi, r13
+        sub rsi, r12
         ret
 
