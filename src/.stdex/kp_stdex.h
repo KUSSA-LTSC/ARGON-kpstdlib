@@ -34,6 +34,6 @@ void ke_abort(HWND hWnd, ui exitcode, const uc *msg, px streds_vals);
 
 // 条件执行函数
 // （条件，函数，参数大小，参数）
-kp ke_if(int cond, px func, ux argsize, px args);
+kp ke_if(int cond, void (*func)(void), ux argsize, px args);
 
 #endif
