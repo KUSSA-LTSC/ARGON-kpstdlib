@@ -86,3 +86,49 @@ BOOL ke_cmd_outeds(HANDLE hout, ux argsize, px args)
 
     return TRUE;
 }
+
+HANDLE ke_cmd_hinput(kk)
+{
+    return GetStdHandle(STD_INPUT_HANDLE);
+}
+
+BOOL ke_cmd_flushin(HANDLE hin)
+{
+    return FlushConsoleInputBuffer(hin);
+}
+
+BOOL ke_cmd_wait_key(HANDLE hin)
+{
+    INPUT_RECORD rec;
+    DWORD n;
+    // 检查句柄是否可用
+    if (GetConsoleMode(hin, &n) == FALSE)
+    {
+        return FALSE;
+    }
+    ke_cmd_flushin(hin);
+    while (TRUE)
+    {
+        ReadConsoleInputW(hin, &rec, 1, &n);
+        if ((rec.EventType == KEY_EVENT) and(rec.Event.KeyEvent.bKeyDown))
+        {
+            return TRUE;
+        }
+    }
+}
+
+BOOL ke_cmd_pause(HANDLE hout)
+{
+    DWORD a;
+    const wt *str = L"按任意键继续 . . . ";
+    if (WriteConsoleW(hout,
+                      str,
+                      (DWORD)kp_wcslen(str),
+                      &a,
+                      NULL) == FALSE)
+    {
+        return FALSE;
+    }
+    HANDLE hin = ke_cmd_hinput();
+    return ke_cmd_wait_key(hin);
+}

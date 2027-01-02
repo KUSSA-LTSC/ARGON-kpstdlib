@@ -15,4 +15,10 @@ ux ke_cmd_out(HANDLE hout, const wt *str);
 
 BOOL ke_cmd_outeds(HANDLE hout, ux argsize, px args);
 
+HANDLE ke_cmd_hinput(kk);
+
+BOOL ke_cmd_wait_key(HANDLE hin);
+
+BOOL ke_cmd_pause(HANDLE hout);
+
 #endif
