@@ -35,3 +35,54 @@ ux ke_cmd_out(HANDLE hout, const wt *str)
     WriteConsoleW(hout, str, (DWORD)kp_wcslen(str), (LPDWORD)&a, NULL);
     return a;
 }
+
+// 格式化控制台输出
+BOOL ke_cmd_outeds(HANDLE hout, ux argsize, px args)
+{
+    // 申请内存
+    HEATBASE hb = ke_heat_create(0, (ux)512 * 1024 * 1024);
+    if (not hb)
+    {
+        // kp_error(0, L"调试：内存申请失败");
+        return FALSE;
+    }
+    ke_heat_rush(hb, (ux)2 * 1024);
+    // 复制原来的数组
+    px argbak = ke_heat_apply(hb, argsize);
+    if (kp_movsb(args, argsize, argbak, argsize) == 0)
+    {
+        // kp_error(0, L"调试：这咋能失败呢");
+    }
+    // 备份标志
+    ux oriflags = ((ux *)argbak)[1];
+    ((ux *)argbak)[1] = ((ux *)argbak)[1] bitor(ux) 1;
+    ux prelen = (ke_if(1, (px)kp_streds, argsize, argbak)).koto;
+    if (prelen == 0)
+    {
+        // 报错不输出
+        ke_heat_release(hb);
+        return FALSE;
+    }
+    // 还原标志
+    ((ux *)argbak)[1] = oriflags;
+    // 分配内存
+    px firsteds = (px)ke_heat_apply(hb, prelen + 2);
+    // 改写目标
+    ((ux *)argbak)[2] = (ux)firsteds;
+    // 移除长度检查
+    ((ux *)argbak)[3] = (ux)-1;
+
+    ke_if(1, (px)kp_streds, argsize, argbak);
+    px widezone = ke_heat_apply(hb, (prelen * 2) + 2);
+    if (not kp_u8wc(firsteds, (ux)-1, widezone, (prelen) * 2 + 2))
+    {
+        // kp_error(0, L"字符串转码出错");
+        ke_heat_release(hb);
+        return FALSE;
+    }
+
+    ke_cmd_out(hout, widezone);
+    ke_heat_release(hb);
+
+    return TRUE;
+}

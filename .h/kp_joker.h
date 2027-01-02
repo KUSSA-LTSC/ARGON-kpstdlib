@@ -22,6 +22,6 @@ ux kp_add(ux a, ux b);
 px kp_ptradd(px ptr, ux offset);
 
 // 函数传送门
-ux kp_portal(px func, ux argsize, px args);
+ux kp_portal(void (*func)(void), ux argsize, px args);
 
 #endif

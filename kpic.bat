@@ -22,6 +22,7 @@ if errorlevel 1 goto :fail
 
 echo === 2. 编译 C 拓展库 ===
 cl /nologo /O1 /Zl /GS- /favor:INTEL64 /utf-8 /c src\.stdex\kp_stdex.c /Fo:kp_stdex.obj /W4 /I .h\ /I src\.stdex\
+:: 我去你的微软，可爱的微软，算了代码能跑，虽然编译有警告，我就先放过你吧
 if errorlevel 1 goto :fail
 
 echo === 3. 合并为一个完整的 kpstdlib.obj ===

@@ -119,7 +119,7 @@ void ke_abort(HWND hWnd, ui exitcode, const uc *msg, px streds_vals)
     ExitProcess((UINT)exitcode);
 }
 
-kp ke_if(int cond, px func, ux argsize, px args)
+kp ke_if(int cond, void (*func)(void), ux argsize, px args)
 {
     if (not cond)
     {

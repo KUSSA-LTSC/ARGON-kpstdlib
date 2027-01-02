@@ -13,4 +13,6 @@ BOOL ke_cmd_utf8(kk);
 
 ux ke_cmd_out(HANDLE hout, const wt *str);
 
+BOOL ke_cmd_outeds(HANDLE hout, ux argsize, px args);
+
 #endif
